@@ -1,7 +1,7 @@
 {
-  "name": "ghasaq-fashion",
+  "name": "baytak-appliances",
   "version": "1.0.57",
-  "description": "Ghasaq Fashion - Salla React storefront theme (abaya & fashion boutique)",
+  "description": "Baytak Home Appliances - Salla React storefront theme",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
