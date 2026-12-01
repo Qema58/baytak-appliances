@@ -1,0 +1,110 @@
+/* ==========================================================================
+   بيتك — Baytak home appliances theme design layer
+   كحلي #1F3A5F، رمادي فاتح #F2F4F7، برتقالي #F28C28. خط عريض بدون زخرفة.
+   ========================================================================== */
+
+:root {
+  --baytak-navy: #1f3a5f;
+  --baytak-navy-deep: #152a47;
+  --baytak-grey: #f2f4f7;
+  --baytak-orange: #f28c28;
+  --baytak-orange-deep: #d9741a;
+  --baytak-line: #dde2ea;
+
+  --color-primary: #1f3a5f;
+  --color-primary-dark: #152a47;
+  --main-text-color: #1c2b3f;
+  --main-text-color-dark: #152a47;
+  --color-text: #5b6879;
+  --bg-gray: #f2f4f7;
+  --color-grey: #f2f4f7;
+  --color-light-grey: #e6eaf0;
+
+  --font-display: 'Cairo', 'Tajawal', 'Segoe UI', sans-serif;
+  --font-main: 'Cairo', 'Tajawal', -apple-system, 'Segoe UI', sans-serif;
+  --baytak-radius: 14px;
+  --baytak-shadow: 0 16px 34px -20px rgba(31, 58, 95, 0.45);
+}
+
+body { font-family: var(--font-main); }
+.app-inner { background: var(--baytak-grey); }
+[dir='rtl'] .en, [dir='ltr'] .ar { display: none; }
+h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 800; }
+
+.s-block h2, .section-title h2 { color: var(--baytak-navy); font-weight: 800; text-align: start; }
+.s-block h2::after {
+  content: ''; display: block; width: 54px; height: 5px; margin-top: 10px;
+  border-radius: 3px; background: var(--baytak-orange);
+}
+.s-btn, button.s-btn, a.s-btn { border-radius: 10px; font-weight: 800; }
+
+.baytak-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 14px 34px; border-radius: 10px; font-weight: 800; font-size: 16px;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.baytak-btn--orange { background: var(--baytak-orange); color: #fff; }
+.baytak-btn--orange:hover { background: var(--baytak-orange-deep); transform: translateY(-2px); }
+.baytak-btn--line { border: 2px solid rgba(255, 255, 255, .55); color: #fff; }
+.baytak-btn--line:hover { background: rgba(255, 255, 255, .12); }
+
+/* hero: offers on navy with appliance icon grid */
+.baytak-hero { position: relative; background: linear-gradient(120deg, var(--baytak-navy-deep), var(--baytak-navy)); color: #fff; overflow: hidden; }
+.baytak-hero::before {
+  content: ''; position: absolute; inset-inline-start: -120px; top: -120px; width: 380px; height: 380px;
+  border-radius: 50%; background: rgba(242, 140, 40, .16);
+}
+.baytak-hero__grid { position: relative; display: grid; gap: 40px; align-items: center; padding-block: 56px; }
+@media (min-width: 992px) { .baytak-hero__grid { grid-template-columns: 1fr 1.05fr; padding-block: 72px; } }
+.baytak-hero__badge {
+  display: inline-block; margin: 0 0 16px; padding: 6px 18px; border-radius: 999px;
+  background: var(--baytak-orange); color: #fff; font-weight: 800; font-size: 14px;
+}
+.baytak-hero__title { margin: 0 0 14px; font-size: clamp(34px, 5vw, 62px); line-height: 1.15; font-weight: 900; color: #fff; }
+.baytak-hero__desc { margin: 0 0 26px; max-width: 520px; font-size: 18px; line-height: 1.8; color: #cfd9e8; }
+.baytak-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+.baytak-hero__perks { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; color: #ffd9ac; font-weight: 700; font-size: 15px; }
+.baytak-hero__perks li::before { content: '\2713'; margin-inline-end: 8px; color: var(--baytak-orange); }
+
+.baytak-hero__icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.baytak-hero__icons li {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 8px;
+  border-radius: var(--baytak-radius); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+}
+.baytak-hero__icons .ic { width: 52px; height: 52px; color: var(--baytak-orange); }
+.baytak-hero__icons .ic svg { width: 100%; height: 100%; }
+.baytak-hero__icons strong { font-size: 14px; font-weight: 800; color: #fff; }
+@media (max-width: 575px) { .baytak-hero__icons { grid-template-columns: repeat(2, 1fr); } }
+
+/* categories */
+.baytak-categories { padding-block: 56px; }
+.baytak-categories__head { margin-bottom: 28px; }
+.baytak-kicker { margin: 0 0 6px; color: var(--baytak-orange-deep); font-weight: 800; font-size: 14px; }
+.baytak-categories__head h2 { margin: 0; font-size: 34px; color: var(--baytak-navy); }
+.baytak-categories__grid { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .baytak-categories__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .baytak-categories__grid { grid-template-columns: repeat(6, 1fr); } }
+.baytak-cat {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 26px 12px;
+  background: #fff; border: 1px solid var(--baytak-line); border-radius: var(--baytak-radius);
+  color: var(--baytak-navy); text-align: center; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.baytak-cat:hover { transform: translateY(-5px); box-shadow: var(--baytak-shadow); border-color: var(--baytak-orange); }
+.baytak-cat .ic { width: 58px; height: 58px; color: var(--baytak-orange); }
+.baytak-cat .ic svg { width: 100%; height: 100%; }
+.baytak-cat strong { font-size: 15px; font-weight: 800; }
+
+/* product cards */
+.s-product-card-entry { border-radius: var(--baytak-radius); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bt-pop { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes bt-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 140, 40, .55); } 50% { box-shadow: 0 0 0 10px rgba(242, 140, 40, 0); } }
+  .baytak-hero__icons li { animation: bt-pop .6s ease both; animation-delay: calc(var(--i) * 70ms); }
+  .baytak-hero__badge { animation: bt-pulse 2.6s ease-in-out infinite; }
+  .baytak-hero__icons li:hover .ic { transform: scale(1.12) rotate(-4deg); }
+  .baytak-hero__icons .ic { transition: transform .25s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .baytak-hero *, .baytak-cat, .baytak-btn { animation: none !important; transition: none !important; }
+}
